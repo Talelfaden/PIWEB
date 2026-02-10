@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Lessons{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-3);">
+            <h1 class="card-title">Lessons</h1>
+            <a href="{{ path('lesson_new') }}" class="btn">New lesson</a>
+        </div>
+
+        {% if lessons is empty %}
+            <p class="muted">No lessons yet.</p>
+        {% else %}
+            <table style="width:100%;border-collapse:collapse;">
+                <thead>
+                <tr>
+                    <th style="text-align:left;border-bottom:2px solid var(--app-border);padding:0.5rem;">ID</th>
+                    <th style="text-align:left;border-bottom:2px solid var(--app-border);padding:0.5rem;">Title</th>
+                    <th style="text-align:left;border-bottom:2px solid var(--app-border);padding:0.5rem;">Subject</th>
+                    <th style="text-align:left;border-bottom:2px solid var(--app-border);padding:0.5rem;">Difficulty</th>
+                    <th style="text-align:left;border-bottom:2px solid var(--app-border);padding:0.5rem;">File</th>
+                    <th style="text-align:right;border-bottom:2px solid var(--app-border);padding:0.5rem;">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for lesson in lessons %}
+                    <tr>
+                        <td style="padding:0.5rem;border-bottom:1px solid var(--app-border);">{{ lesson.id }}</td>
+                        <td style="padding:0.5rem;border-bottom:1px solid var(--app-border);">{{ lesson.title }}</td>
+                        <td style="padding:0.5rem;border-bottom:1px solid var(--app-border);">{{ lesson.subject }}</td>
+                        <td style="padding:0.5rem;border-bottom:1px solid var(--app-border);">
+                            <span class="badge">{{ lesson.difficulty }}</span>
+                        </td>
+                        <td style="padding:0.5rem;border-bottom:1px solid var(--app-border);">
+                            {{ lesson.filePath ?? '-' }}
+                        </td>
+                        <td style="padding:0.5rem;border-bottom:1px solid var(--app-border);text-align:right;">
+                            <a href="{{ path('lesson_show', {id: lesson.id}) }}" class="btn btn-ghost">View</a>
+                            <a href="{{ path('lesson_edit', {id: lesson.id}) }}" class="btn btn-ghost">Edit</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+{% endblock %}
+

@@ -1,0 +1,29 @@
+{{ form_start(form) }}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);">
+        <div>
+            {{ form_label(form.title) }}
+            {{ form_widget(form.title) }}
+            {{ form_errors(form.title) }}
+        </div>
+        <div>
+            {{ form_label(form.subject) }}
+            {{ form_widget(form.subject) }}
+            {{ form_errors(form.subject) }}
+        </div>
+        <div>
+            {{ form_label(form.difficulty) }}
+            {{ form_widget(form.difficulty) }}
+            {{ form_errors(form.difficulty) }}
+        </div>
+        <div>
+            {{ form_label(form.filePath) }}
+            {{ form_widget(form.filePath) }}
+            {{ form_errors(form.filePath) }}
+        </div>
+    </div>
+
+    <button class="btn" style="margin-top:var(--space-4);">
+        {{ button_label|default('Save') }}
+    </button>
+{{ form_end(form) }}
+
