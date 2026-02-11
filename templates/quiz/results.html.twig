@@ -1,0 +1,153 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Quiz Results - {% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h1 class="page-title text-center">
+                            <i class="fas fa-chart-pie"></i> Results
+                        </h1>
+                    </div>
+                </div>
+
+                {% set ratio = total > 0 ? (score / total) : 0 %}
+                {% set percentage = (ratio * 100)|round %}
+                
+                <div class="card shadow-lg border-0 mb-4">
+                    <div class="card-header text-center py-4" style="background: linear-gradient(135deg, {% if ratio == 1 %}#10b981{% elseif ratio >= 0.75 %}#06b6d4{% elseif ratio >= 0.5 %}#f59e0b{% else %}#ef4444{% endif %} 0%, {% if ratio == 1 %}#059669{% elseif ratio >= 0.75 %}#0891b2{% elseif ratio >= 0.5 %}#d97706{% else %}#dc2626{% endif %} 100%);">
+                        <h2 class="mb-0 text-white">
+                            <i class="fas fa-trophy"></i> Your Score
+                        </h2>
+                    </div>
+
+                    <div class="card-body text-center p-5">
+                        <!-- Score Display -->
+                        <div class="mb-4">
+                            <div class="display-1 fw-bold" style="color: var(--primary-color);">
+                                {{ score }}<span class="text-muted h3" style="font-size: 2.5rem;">/{{ total }}</span>
+                            </div>
+                            <div class="h2 mt-3 mb-0" style="color: {% if ratio == 1 %}#10b981{% elseif ratio >= 0.75 %}#06b6d4{% elseif ratio >= 0.5 %}#f59e0b{% else %}#ef4444{% endif %};">
+                                {{ percentage }}%
+                            </div>
+                        </div>
+
+                        <!-- Performance Message -->
+                        <div class="alert {% if ratio == 1 %}alert-success{% elseif ratio >= 0.75 %}alert-info{% elseif ratio >= 0.5 %}alert-warning{% else %}alert-danger{% endif %} py-3 mb-4" role="alert">
+                            <h4 class="alert-heading">
+                                {% if ratio == 1 %}
+                                    <i class="fas fa-star"></i> Perfect Score!
+                                {% elseif ratio >= 0.75 %}
+                                    <i class="fas fa-thumbs-up"></i> Excellent Work!
+                                {% elseif ratio >= 0.5 %}
+                                    <i class="fas fa-book"></i> Good Effort!
+                                {% else %}
+                                    <i class="fas fa-dumbbell"></i> Keep Practicing!
+                                {% endif %}
+                            </h4>
+                            <hr>
+                            <p class="mb-0">
+                                {% if ratio == 1 %}
+                                    Amazing! You've mastered this quiz with a perfect score. Keep up the excellent work!
+                                {% elseif ratio >= 0.75 %}
+                                    Fantastic! You demonstrated strong understanding of the material. You're on the right track!
+                                {% elseif ratio >= 0.5 %}
+                                    Good job! You passed the quiz. Review the areas where you struggled and try again to improve.
+                                {% else %}
+                                    Don't worry! This is a learning opportunity. Review the material and try again to improve your score.
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <!-- Quiz Info -->
+                        <div class="row text-start mb-4">
+                            <div class="col-6">
+                                <div class="p-3" style="background-color: #f8f9fa; border-radius: 8px;">
+                                    <small class="text-muted d-block">Quiz</small>
+                                    <strong>{{ quiz.lesson.title }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3" style="background-color: #f8f9fa; border-radius: 8px;">
+                                    <small class="text-muted d-block">Subject</small>
+                                    <strong>{{ quiz.lesson.subject }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="mb-4">
+                            <div class="progress" style="height: 25px; border-radius: 12px/">
+                                <div class="progress-bar {% if ratio == 1 %}bg-success{% elseif ratio >= 0.75 %}bg-info{% elseif ratio >= 0.5 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                     role="progressbar" 
+                                     style="width: {{ percentage }}%;" 
+                                     aria-valuenow="{{ percentage }}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100">
+                                    {{ percentage }}%
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-3">
+                            <a href="{{ path('app_quiz_take', {'id': quiz.id}) }}" class="btn btn-primary btn-lg">
+                                <i class="fas fa-redo"></i> Retake Quiz
+                            </a>
+                            <a href="{{ path('app_quiz_show', {'id': quiz.id}) }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-eye"></i> View Quiz Details
+                            </a>
+                            <a href="{{ path('app_quiz_index') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-list"></i> Back to Quizzes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Encouragement Section -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body text-center">
+                        <p class="text-muted mb-0">
+                            <small>
+                                {% if ratio < 0.5 %}
+                                    💡 Tip: Take your time reviewing the material before retaking this quiz.
+                                {% elseif ratio < 1 %}
+                                    💡 Tip: You're almost there! Review the questions you missed and try again.
+                                {% else %}
+                                    🎉 Challenge another quiz to continue learning!
+                                {% endif %}
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .display-1 {
+            font-size: 4rem;
+            line-height: 1;
+        }
+
+        .progress {
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: width 0.6s ease;
+        }
+    </style>
+{% endblock %}

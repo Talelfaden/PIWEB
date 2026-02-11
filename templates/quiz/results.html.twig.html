@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Quiz Results{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white text-center py-3">
+                    <h2 class="mb-0">📊 Your Score</h2>
+                </div>
+                <div class="card-body text-center p-5">
+                    
+                    <div class="display-1 fw-bold text-primary mb-3">
+                        {{ score }} <span class="text-muted h3">/ {{ total }}</span>
+                    </div>
+
+                    {% if total > 0 %}
+                        {% set ratio = score / total %}
+                        <div class="alert {% if ratio == 1 %}alert-success{% elseif ratio >= 0.5 %}alert-info{% else %}alert-warning{% endif %} py-3">
+                            {% if ratio == 1 %}
+                                🌟 Perfect! You got everything right!
+                            {% elseif ratio >= 0.75 %}
+                                👍 Excellent work! You scored {{ (ratio * 100)|round }}%
+                            {% elseif ratio >= 0.5 %}
+                                📚 Good effort! You scored {{ (ratio * 100)|round }}%
+                            {% else %}
+                                💪 Keep practicing! You scored {{ (ratio * 100)|round }}%
+                            {% endif %}
+                        </div>
+
+                        <p class="fs-3 text-center">
+                            <strong>Score: {{ score }}/{{ total }} ({{ ((ratio * 100)|round) }}%)</strong>
+                        </p>
+                    {% endif %}
+
+                    <hr class="my-4">
+
+                    <div class="d-grid gap-2">
+                        <a href="{{ path('app_quiz_take', {'id': quiz.id}) }}" class="btn btn-primary btn-lg">🔄 Retake Quiz</a>
+                        <a href="{{ path('app_quiz_index') }}" class="btn btn-outline-secondary">📋 Back to Quizzes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

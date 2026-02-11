@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create Quiz - {% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="page-title mb-0">
+                        <i class="fas fa-plus-circle"></i> Create New Quiz
+                    </h1>
+                    <a href="{{ path('app_quiz_index') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-header">
+                        <h5 class="mb-0">Quiz Setup</h5>
+                    </div>
+                    <div class="card-body p-5">
+                        {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+                            <div class="form-group mb-4">
+                                {{ form_label(form.lesson, 'Select Lesson', {'label_attr': {'class': 'form-label fw-600'}}) }}
+                                {{ form_widget(form.lesson, {'attr': {'class': 'form-select form-select-lg', 'required': 'required'}}) }}
+                                <small class="form-text text-muted d-block mt-2">
+                                    <i class="fas fa-info-circle"></i> Choose the lesson this quiz will be based on
+                                </small>
+                                {{ form_errors(form.lesson) }}
+                            </div>
+
+                            <div class="form-group mb-5">
+                                {{ form_label(form.difficulty, 'Difficulty Level', {'label_attr': {'class': 'form-label fw-600'}}) }}
+                                <div class="d-flex align-items-center gap-3">
+                                    {{ form_widget(form.difficulty, {'attr': {'class': 'form-control form-control-lg', 'type': 'range', 'min': '1', 'max': '5', 'required': 'required', 'style': 'max-width: 200px;'}}) }}
+                                    <span class="badge bg-primary" id="difficultyValue" style="font-size: 1rem;">3/5</span>
+                                </div>
+                                <small class="form-text text-muted d-block mt-2">
+                                    <i class="fas fa-info-circle"></i> 1 = Easy | 5 = Very Hard
+                                </small>
+                                {{ form_errors(form.difficulty) }}
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-success btn-lg fw-600" type="submit">
+                                    <i class="fas fa-check-circle"></i> Create Quiz
+                                </button>
+                                <a href="{{ path('app_quiz_index') }}" class="btn btn-outline-secondary btn-lg">
+                                    <i class="fas fa-times-circle"></i> Cancel
+                                </a>
+                            </div>
+
+                            <div class="alert alert-info mt-4 mb-0" role="alert">
+                                <small>
+                                    <i class="fas fa-lightbulb"></i> 
+                                    <strong>After creating the quiz,</strong> you'll be able to add questions and configure additional settings.
+                                </small>
+                            </div>
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const diffInput = document.querySelector('[name*="difficulty"]');
+            const diffValue = document.getElementById('difficultyValue');
+            
+            if (diffInput) {
+                diffInput.addEventListener('input', function() {
+                    diffValue.textContent = this.value + '/5';
+                    
+                    // Change color based on difficulty
+                    if (this.value <= 2) {
+                        diffValue.className = 'badge bg-success';
+                    } else if (this.value <= 4) {
+                        diffValue.className = 'badge bg-warning';
+                    } else {
+                        diffValue.className = 'badge bg-danger';
+                    }
+                });
+            }
+        });
+    </script>
+{% endblock %}

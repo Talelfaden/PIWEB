@@ -1,0 +1,27 @@
+{{ form_start(form) }}
+    <div class="form-group mb-3">
+        {{ form_label(form.text, 'Question Text', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.text, {'attr': {'class': 'form-control'}}) }}
+        <small class="form-text text-muted">Enter the question text clearly</small>
+    </div>
+
+    <div class="form-group mb-3">
+        {{ form_label(form.options, 'Answer Options', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.options, {'attr': {'class': 'form-control'}}) }}
+        <small class="form-text text-muted">{{ form.options.vars.help }}</small>
+    </div>
+
+    <div class="form-group mb-3">
+        {{ form_label(form.correctAnswer, 'Correct Answer', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.correctAnswer, {'attr': {'class': 'form-control'}}) }}
+        <small class="form-text text-muted">Must match exactly one of the options above</small>
+    </div>
+
+    <div class="form-group mb-3">
+        {{ form_label(form.quiz, 'Quiz', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.quiz, {'attr': {'class': 'form-control'}}) }}
+    </div>
+
+    <button class="btn btn-primary" type="submit">{{ button_label|default('Save') }}</button>
+    <a href="{{ path('app_question_index') }}" class="btn btn-secondary">Cancel</a>
+{{ form_end(form) }}

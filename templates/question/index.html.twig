@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Questions{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1>📚 Questions</h1>
+        
+        <a href="{{ path('app_question_new') }}" class="btn btn-success mb-3">+ New Question</a>
+
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Question Text</th>
+                    <th>Quiz</th>
+                    <th>Correct Answer</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for question in questions %}
+                <tr>
+                    <td>#{{ question.id }}</td>
+                    <td>{{ question.text|slice(0, 50) }}{% if question.text|length > 50 %}...{% endif %}</td>
+                    <td>
+                        {% if question.quiz %}
+                            <a href="{{ path('app_quiz_show', {id: question.quiz.id}) }}">Quiz {{ question.quiz.id }}</a>
+                        {% else %}
+                            <span class="badge bg-warning">No Quiz</span>
+                        {% endif %}
+                    </td>
+                    <td><code>{{ question.correctAnswer }}</code></td>
+                    <td>
+                        <a href="{{ path('app_question_show', {'id': question.id}) }}" class="btn btn-sm btn-info">View</a>
+                        <a href="{{ path('app_question_edit', {'id': question.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">No questions found. <a href="{{ path('app_question_new') }}">Create one</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

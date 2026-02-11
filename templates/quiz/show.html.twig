@@ -1,0 +1,188 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Quiz Details - {% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-10 mx-auto">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="page-title mb-0">
+                        <i class="fas fa-info-circle"></i> Quiz Details
+                    </h1>
+                    <a href="{{ path('app_quiz_index') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                </div>
+
+                <!-- Quiz Header Card -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-1">{{ quiz.lesson.title }}</h4>
+                            <small class="text-light"><i class="fas fa-book"></i> {{ quiz.lesson.subject }}</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge badge-difficulty {% if quiz.difficulty <= 2 %}badge-easy{% elseif quiz.difficulty <= 4 %}badge-medium{% else %}badge-hard{% endif %}">
+                                {% if quiz.difficulty <= 2 %}Easy{% elseif quiz.difficulty <= 4 %}Medium{% else %}Hard{% endif %} ({{ quiz.difficulty }}/5)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 border-end">
+                                <div>
+                                    <small class="text-muted d-block mb-2">Lesson Name</small>
+                                    <strong>{{ quiz.lesson.title }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-4 border-end">
+                                <div>
+                                    <small class="text-muted d-block mb-2">Subject</small>
+                                    <strong>{{ quiz.lesson.subject }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div>
+                                    <small class="text-muted d-block mb-2">Quiz ID</small>
+                                    <strong>#{{ quiz.id }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Questions Section -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list-check"></i> Questions ({{ quiz.questions|length }})
+                        </h5>
+                        <div class="btn-group">
+                            <a href="{{ path('app_question_new', {'quiz_id': quiz.id}) }}" class="btn btn-sm btn-primary">
+                                <i class="fas fa-plus"></i> Add Question
+                            </a>
+                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#quickAddQuestion" aria-expanded="false">
+                                <i class="fas fa-bolt"></i> Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Add Question Form -->
+                    <div class="collapse" id="quickAddQuestion">
+                        <div class="card-body bg-light border-bottom">
+                            <form method="POST" action="{{ path('app_question_new', {'quiz_id': quiz.id}) }}" id="quickQuestionForm">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold">Question Text</label>
+                                        <textarea name="text" class="form-control" rows="2" placeholder="Enter your question here..." required></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Answer Options</label>
+                                        <textarea name="options" class="form-control" rows="2" placeholder="Option 1, Option 2, Option 3, Option 4" required></textarea>
+                                        <small class="form-text text-muted">Separate options with commas</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Correct Answer</label>
+                                        <input type="text" name="correctAnswer" class="form-control" placeholder="Enter the correct answer" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="d-flex gap-2">
+                                            <button type="submit" class="btn btn-success">
+                                                <i class="fas fa-check"></i> Add Question
+                                            </button>
+                                            <button type="button" class="btn btn-secondary" data-bs-toggle="collapse" data-bs-target="#quickAddQuestion">
+                                                <i class="fas fa-times"></i> Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body p-0">
+                        {% if quiz.questions|length > 0 %}
+                            <div class="list-group list-group-flush">
+                                {% for question in quiz.questions %}
+                                    <div class="list-group-item border-bottom p-4">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-2">
+                                                    <span class="badge bg-secondary me-2">Q{{ loop.index }}</span>
+                                                    {{ question.text }}
+                                                </h6>
+                                                <div class="small text-muted">
+                                                    <strong>Options:</strong> {{ question.options }}<br>
+                                                    <strong>Correct Answer:</strong> <code class="bg-light p-1 rounded">{{ question.correctAnswer }}</code>
+                                                </div>
+                                            </div>
+                                            <div class="ms-3">
+                                                <a href="{{ path('app_question_show', {'id': question.id}) }}" class="btn btn-sm btn-outline-info" title="View">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="{{ path('app_question_edit', {'id': question.id}) }}" class="btn btn-sm btn-outline-warning" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="p-5 text-center">
+                                <i class="fas fa-inbox" style="font-size: 2rem; color: #cbd5e1;"></i>
+                                <p class="text-muted mt-3 mb-3">No questions in this quiz yet</p>
+                                <a href="{{ path('app_question_new', {'quiz_id': quiz.id}) }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-plus"></i> Create First Question
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a href="{{ path('app_quiz_take', {'id': quiz.id}) }}" class="btn btn-success btn-lg flex-grow-1">
+                                <i class="fas fa-pen-fancy"></i> Take Quiz
+                            </a>
+                            <a href="{{ path('app_quiz_edit', {'id': quiz.id}) }}" class="btn btn-warning btn-lg flex-grow-1">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <button class="btn btn-danger btn-lg" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-triangle"></i> Delete Quiz
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-2">Are you sure you want to delete this quiz?</p>
+                    <p class="text-muted small mb-0">This action cannot be undone. The quiz will be permanently deleted, but associated questions will remain.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <form method="post" action="{{ path('app_quiz_delete', {'id': quiz.id}) }}" style="display:inline;">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ quiz.id) }}">
+                        <button type="submit" class="btn btn-danger">Delete Quiz</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
