@@ -1,4 +1,4 @@
-{{ form_start(form) }}
+{{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);">
         <div>
             {{ form_label(form.title) }}
@@ -16,9 +16,29 @@
             {{ form_errors(form.difficulty) }}
         </div>
         <div>
-            {{ form_label(form.filePath) }}
-            {{ form_widget(form.filePath) }}
-            {{ form_errors(form.filePath) }}
+            {{ form_label(form.lessonFile) }}
+            
+            {# Custom drag-and-drop file upload zone #}
+            <div class="file-upload-wrapper">
+                <div class="file-drop-zone" id="fileDropZone">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="drop-text"><strong>Drag & drop</strong> your file here</p>
+                    <p class="drop-subtext">or click to browse</p>
+                    <p class="drop-hint">PDF, DOC, DOCX, PPT, PPTX (max 10MB)</p>
+                    <div class="file-preview" id="filePreview" style="display:none;">
+                        <span class="file-icon">📄</span>
+                        <span class="file-name" id="fileName"></span>
+                        <button type="button" class="file-remove" id="fileRemove">✕</button>
+                    </div>
+                </div>
+                {{ form_widget(form.lessonFile, {'attr': {'style': 'display:none;', 'id': 'lessonFileInput'}}) }}
+            </div>
+            
+            {{ form_errors(form.lessonFile) }}
         </div>
     </div>
 
@@ -26,4 +46,113 @@
         {{ button_label|default('Save') }}
     </button>
 {{ form_end(form) }}
+
+<link rel="stylesheet" href="{{ asset('css/file-upload.css') }}">
+
+<script>
+    console.log('--- FILE UPLOAD SCRIPT INITIALIZING ---');
+
+    // Prevent default drag behaviors on the entire window using direct property assignment
+    // This is often more reliable for overriding browser defaults
+    window.ondragover = function(e) { e.preventDefault(); return false; };
+    window.ondrop = function(e) { e.preventDefault(); return false; };
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const dropZone = document.getElementById('fileDropZone');
+        // Try getting by ID first, then by class if not found
+        let fileInput = document.getElementById('lessonFileInput');
+        if (!fileInput) {
+             fileInput = document.querySelector('.file-upload-input');
+        }
+
+        const filePreview = document.getElementById('filePreview');
+        const fileName = document.getElementById('fileName');
+        const fileRemove = document.getElementById('fileRemove');
+
+        if (!dropZone) {
+            console.error('Critical Error: Drop zone element (ID: fileDropZone) not found');
+            return;
+        }
+        
+        if (!fileInput) {
+            console.error('Critical Error: File input element (ID: lessonFileInput or Class: file-upload-input) not found');
+            console.log('Available inputs:', document.querySelectorAll('input[type="file"]'));
+            return;
+        }
+
+        console.log('Drop zone and input found!', dropZone, fileInput);
+
+        // Highlight drop zone
+        dropZone.ondragenter = function(e) {
+            e.preventDefault();
+            this.classList.add('drag-over');
+        };
+
+        dropZone.ondragover = function(e) {
+            e.preventDefault();
+            this.classList.add('drag-over');
+            e.dataTransfer.dropEffect = 'copy';
+        };
+
+        dropZone.ondragleave = function(e) {
+            e.preventDefault();
+            this.classList.remove('drag-over');
+        };
+
+        // Handle Drop
+        dropZone.ondrop = function(e) {
+            e.preventDefault();
+            this.classList.remove('drag-over');
+            
+            console.log('File dropped on zone');
+            const files = e.dataTransfer.files;
+            
+            if (files.length > 0) {
+                // Set the file to the input
+                fileInput.files = files;
+                updateFileDisplay(files[0]);
+            }
+        };
+
+        // Handle Click
+        dropZone.onclick = function(e) {
+            if (e.target !== fileRemove && !e.target.closest('.file-remove')) {
+                fileInput.click();
+            }
+        };
+
+        // Handle Input Change
+        fileInput.onchange = function(e) {
+            if (this.files.length > 0) {
+                updateFileDisplay(this.files[0]);
+            }
+        };
+
+        // Update Display
+        function updateFileDisplay(file) {
+            fileName.textContent = file.name;
+            filePreview.style.display = 'flex';
+            
+            // Hide instructions via class manipulation or direct style
+            dropZone.querySelectorAll('.drop-text, .drop-subtext, .drop-hint, svg').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+
+        // Handle Remove
+        if (fileRemove) {
+            fileRemove.onclick = function(e) {
+                e.preventDefault(); 
+                e.stopPropagation();
+                
+                fileInput.value = '';
+                filePreview.style.display = 'none';
+                
+                dropZone.querySelectorAll('.drop-text, .drop-subtext, .drop-hint, svg').forEach(el => {
+                    el.style.display = 'block';
+                });
+            };
+        }
+    });
+</script>
 

@@ -1,0 +1,56 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Manage Groups{% endblock %}
+
+{% block body %}
+    <div class="mb-6 flex justify-between items-center">
+        <div>
+            <h1 class="font-bold text-2xl mb-1">Groups Management</h1>
+        </div>
+        <a href="{{ path('admin_group_new') }}" class="btn-primary">
+            <span>👥</span> New Group
+        </a>
+    </div>
+
+    <div class="bg-white border-2 border-black rounded-lg overflow-hidden shadow-brutal">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50 border-b-2 border-black">
+                    <tr>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">ID</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Group Name</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Teacher</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider text-right">Students</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for group in groups %}
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="p-4 text-sm font-mono text-muted">#{{ group.id }}</td>
+                            <td class="p-4 font-bold">{{ group.name }}</td>
+                            <td class="p-4">
+                                {% if group.teacher %}
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-6 rounded-full bg-pink-100 flex items-center justify-center text-xs font-bold text-pink-600">
+                                            {{ group.teacher.user.name|first }}
+                                        </div>
+                                        <span>{{ group.teacher.user.name }}</span>
+                                    </div>
+                                {% else %}
+                                    <span class="text-muted italic">Unassigned</span>
+                                {% endif %}
+                            </td>
+                            <td class="p-4 text-right">
+                                <span class="px-2 py-1 rounded bg-gray-100 font-bold text-xs">{{ group.students|length }} students</span>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="p-8 text-center text-muted">No groups created functionality yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

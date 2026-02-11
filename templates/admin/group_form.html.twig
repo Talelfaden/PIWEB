@@ -1,0 +1,43 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Create Group{% endblock %}
+
+{% block body %}
+    <div class="max-w-2xl mx-auto">
+        <div class="mb-6">
+            <a href="{{ path('admin_groups') }}" class="text-sm text-muted hover:text-primary mb-2 inline-block">← Back to Groups</a>
+            <h1 class="font-bold text-2xl">Create New Group</h1>
+        </div>
+
+        <div class="card p-6 bg-white">
+            {{ form_start(form) }}
+                
+                <div class="mb-4">
+                    {{ form_label(form.name, null, {'label_attr': {'class': 'block font-bold mb-1 text-sm'}}) }}
+                    {{ form_widget(form.name, {'attr': {'class': 'w-full p-2 border-2 border-gray-200 rounded focus:border-black outline-none transition-colors'}}) }}
+                    {{ form_errors(form.name) }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form_label(form.teacher, null, {'label_attr': {'class': 'block font-bold mb-1 text-sm'}}) }}
+                    {{ form_widget(form.teacher, {'attr': {'class': 'w-full p-2 border-2 border-gray-200 rounded focus:border-black outline-none transition-colors'}}) }}
+                    {{ form_errors(form.teacher) }}
+                    <p class="text-xs text-muted mt-1">Assign a primary teacher to this group.</p>
+                </div>
+
+                <div class="mb-6">
+                    {{ form_label(form.students, null, {'label_attr': {'class': 'block font-bold mb-1 text-sm'}}) }}
+                    {{ form_widget(form.students, {'attr': {'class': 'w-full p-2 border-2 border-gray-200 rounded focus:border-black outline-none transition-colors h-40'}}) }}
+                    {{ form_errors(form.students) }}
+                    <p class="text-xs text-muted mt-1">Hold Ctrl (Windows) or Command (Mac) to select multiple students.</p>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t">
+                    <a href="{{ path('admin_groups') }}" class="btn-ghost px-4 py-2 rounded">Cancel</a>
+                    <button class="btn-primary">Create Group</button>
+                </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

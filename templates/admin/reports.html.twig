@@ -1,0 +1,57 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Performance Reports{% endblock %}
+
+{% block body %}
+    <div class="mb-6 flex justify-between items-center">
+        <div>
+            <h1 class="font-bold text-2xl mb-1">Global Performance Reports</h1>
+        </div>
+    </div>
+
+    <div class="bg-white border-2 border-black rounded-lg overflow-hidden shadow-brutal">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50 border-b-2 border-black">
+                    <tr>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Student</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Lesson</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Score</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for report in reports %}
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="p-4">
+                                <div class="font-bold">{{ report.student.user.name ?? 'Unknown Student' }}</div>
+                                <div class="text-xs text-muted">Grade: {{ report.student.grade ?? 'N/A' }}</div>
+                            </td>
+                            <td class="p-4">{{ report.lesson.title }}</td>
+                            <td class="p-4">
+                                {% if report.quizScore is not null %}
+                                    <span class="font-bold {{ report.quizScore >= 80 ? 'text-green-600' : 'text-orange-600' }}">
+                                        {{ report.quizScore }}%
+                                    </span>
+                                {% else %}
+                                    <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                            <td class="p-4">
+                                {% if report.masteryStatus == 'MASTERED' %}
+                                    <span class="px-2 py-1 text-xs font-bold rounded bg-green-100 text-green-700">MASTERED</span>
+                                {% else %}
+                                    <span class="px-2 py-1 text-xs font-bold rounded bg-orange-100 text-orange-700">IN PROGRESS</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="p-8 text-center text-muted">No performance reports found yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

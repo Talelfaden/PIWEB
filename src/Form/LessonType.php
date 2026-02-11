@@ -4,10 +4,12 @@ namespace App\Form;
 
 use App\Entity\Lesson;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\File;
 
 class LessonType extends AbstractType
 {
@@ -27,9 +29,26 @@ class LessonType extends AbstractType
                     'max' => 5,
                 ],
             ])
-            ->add('filePath', TextType::class, [
-                'label' => 'File path',
+            ->add('lessonFile', FileType::class, [
+                'label' => 'Lesson File (PDF, DOC, DOCX, PPT, PPTX)',
+                'mapped' => false,
                 'required' => false,
+                'constraints' => [
+                    new File([
+                        'maxSize' => '10M',
+                        'mimeTypes' => [
+                            'application/pdf',
+                            'application/msword',
+                            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                            'application/vnd.ms-powerpoint',
+                            'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+                        ],
+                        'mimeTypesMessage' => 'Please upload a valid document (PDF, DOC, DOCX, PPT, or PPTX)',
+                    ])
+                ],
+                'attr' => [
+                    'class' => 'file-upload-input',
+                ],
             ])
         ;
     }

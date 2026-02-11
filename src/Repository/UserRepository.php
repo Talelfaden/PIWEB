@@ -40,4 +40,25 @@ class UserRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+    /**
+     * Search users by name/email and filter by role
+     */
+    public function searchByTermAndRole(?string $term = null, ?string $role = null): array
+    {
+        $qb = $this->createQueryBuilder('u');
+
+        if ($term) {
+            $qb->andWhere('u.name LIKE :term OR u.email LIKE :term')
+               ->setParameter('term', '%' . $term . '%');
+        }
+
+        if ($role) {
+            $qb->andWhere('u.role = :role')
+               ->setParameter('role', $role);
+        }
+
+        $qb->orderBy('u.id', 'DESC');
+
+        return $qb->getQuery()->getResult();
+    }
 }

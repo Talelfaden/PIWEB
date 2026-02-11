@@ -10,6 +10,8 @@ use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class UserType extends AbstractType
 {
@@ -17,26 +19,37 @@ class UserType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Name',
-                'attr' => [
-                    'autocomplete' => 'off',
-                ],
+                'label' => 'Full Name',
+                'attr' => ['class' => 'form-control'],
             ])
             ->add('email', EmailType::class, [
-                'label' => 'Email',
+                'label' => 'Email Address',
+                'attr' => ['class' => 'form-control'],
             ])
-            ->add('password', PasswordType::class, [
-                'label' => 'Password',
-                'mapped' => true,
+            ->add('plainPassword', PasswordType::class, [
+                // instead of being set onto the object directly,
+                // this is read and encoded in the controller
+                'mapped' => false,
+                'attr' => ['autocomplete' => 'new-password', 'class' => 'form-control'],
+                'required' => false, // Optional for edit, required for new will be handled in controller/validation
+                'constraints' => [
+                    new NotBlank(['message' => 'Please enter a password']),
+                    new Length([
+                        'min' => 8,
+                        'minMessage' => 'Your password should be at least {{ limit }} characters',
+                        'max' => 4096,
+                    ]),
+                ],
+                'help' => 'Leave empty to keep current password (when editing)',
             ])
             ->add('role', ChoiceType::class, [
-                'label' => 'Role',
+                'label' => 'User Role',
                 'choices' => [
                     'Student' => 'ROLE_STUDENT',
                     'Teacher' => 'ROLE_TEACHER',
-                    'Admin' => 'ROLE_ADMIN',
+                    'Administrator' => 'ROLE_ADMIN',
                 ],
-                'placeholder' => 'Select a role',
+                'attr' => ['class' => 'form-control'],
             ])
         ;
     }
@@ -48,4 +61,3 @@ class UserType extends AbstractType
         ]);
     }
 }
-

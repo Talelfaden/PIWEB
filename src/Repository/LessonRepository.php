@@ -16,28 +16,79 @@ class LessonRepository extends ServiceEntityRepository
         parent::__construct($registry, Lesson::class);
     }
 
-    //    /**
-    //     * @return Lesson[] Returns an array of Lesson objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('l')
-    //            ->andWhere('l.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('l.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * Find all lessons with their performance report for a specific student
+     */
+    public function findWithUserProgress(int $studentId): array
+    {
+        return $this->createQueryBuilder('l')
+            ->select('l as lesson', 'pr.masteryStatus', 'pr.quizScore')
+            ->leftJoin('l.performanceReports', 'pr', 'WITH', 'pr.student = :studentId')
+            ->setParameter('studentId', $studentId)
+            ->getQuery()
+            ->getResult();
+    }
 
-    //    public function findOneBySomeField($value): ?Lesson
-    //    {
-    //        return $this->createQueryBuilder('l')
-    //            ->andWhere('l.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    /**
+     * Find lessons that are In Progress (Have report but not MASTERED)
+     */
+    public function findInProgress(int $studentId): array
+    {
+        return $this->createQueryBuilder('l')
+            ->select('l as lesson', 'pr.masteryStatus', 'pr.quizScore')
+            ->innerJoin('l.performanceReports', 'pr')
+            ->where('pr.student = :studentId')
+            ->andWhere('pr.masteryStatus != :status')
+            ->setParameter('studentId', $studentId)
+            ->setParameter('status', 'MASTERED')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Find lessons that are Mastered
+     */
+    public function findMastered(int $studentId): array
+    {
+        return $this->createQueryBuilder('l')
+            ->select('l as lesson', 'pr.masteryStatus', 'pr.quizScore')
+            ->innerJoin('l.performanceReports', 'pr')
+            ->where('pr.student = :studentId')
+            ->andWhere('pr.masteryStatus = :status')
+            ->setParameter('studentId', $studentId)
+            ->setParameter('status', 'MASTERED')
+            ->getQuery()
+            ->getResult();
+    }
+    /**
+     * Search and Sort lessons with user progress
+     */
+    public function searchAndSort(int $studentId, ?string $query = null, ?string $subject = null, ?string $sortBy = 'createdAt', ?string $sortOrder = 'DESC'): array
+    {
+        $qb = $this->createQueryBuilder('l')
+            ->select('l as lesson', 'pr.masteryStatus', 'pr.quizScore')
+            ->leftJoin('l.performanceReports', 'pr', 'WITH', 'pr.student = :studentId')
+            ->setParameter('studentId', $studentId);
+
+        if ($query) {
+            $qb->andWhere('l.title LIKE :query OR l.subject LIKE :query')
+               ->setParameter('query', '%' . $query . '%');
+        }
+
+        if ($subject) {
+            $qb->andWhere('l.subject = :subject')
+               ->setParameter('subject', $subject);
+        }
+
+        // Validate sort field
+        $allowedSortFields = ['title', 'subject', 'difficulty', 'id'];
+        if (!in_array($sortBy, $allowedSortFields)) {
+            $sortBy = 'id';
+        }
+
+        $sortOrder = strtoupper($sortOrder) === 'ASC' ? 'ASC' : 'DESC';
+        $qb->orderBy('l.' . $sortBy, $sortOrder);
+
+        return $qb->getQuery()->getResult();
+    }
 }
