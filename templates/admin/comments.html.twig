@@ -1,0 +1,42 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Teacher Feedback{% endblock %}
+
+{% block body %}
+    <div class="mb-6 flex justify-between items-center">
+        <div>
+            <h1 class="font-bold text-2xl mb-1">Teacher Feedback</h1>
+        </div>
+    </div>
+
+    <div class="bg-white border-2 border-black rounded-lg overflow-hidden shadow-brutal">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50 border-b-2 border-black">
+                    <tr>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Teacher</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Student</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Comment</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for comment in comments %}
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="p-4">
+                                <div class="font-bold">{{ comment.teacher.user.name }}</div>
+                            </td>
+                            <td class="p-4">
+                                <div class="font-bold">{{ comment.student.user.name }}</div>
+                            </td>
+                            <td class="p-4 italic text-muted">"{{ comment.content }}"</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="3" class="p-8 text-center text-muted">No feedback posted yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

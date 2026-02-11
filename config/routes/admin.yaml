@@ -1,0 +1,20 @@
+# Admin routes
+admin_dashboard:
+    path: /admin/
+    controller: App\Controller\AdminController::index
+
+admin_quizzes:
+    path: /admin/quizzes
+    controller: App\Controller\AdminController::quizzes
+
+admin_quiz_show:
+    path: /admin/quizzes/{id}
+    controller: App\Controller\AdminController::quizShow
+
+admin_quiz_new:
+    path: /admin/quiz/new/{lesson_id}
+    controller: App\Controller\AdminController::newQuiz
+
+admin_question_new:
+    path: /admin/quiz/{id}/question/new
+    controller: App\Controller\AdminController::newQuestion

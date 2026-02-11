@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+
+# This file is the entry point to configure the routes of your app.
+# Methods with the #[Route] attribute are automatically imported.
+# See also https://symfony.com/doc/current/routing.html
+
+# To list all registered routes, run the following command:
+#   bin/console debug:router
+
+controllers:
+    resource: routing.controllers
+
+# Admin routes
+admin_dashboard:
+    path: /admin/
+    controller: App\Controller\AdminController::index
+
+admin_groups:
+    path: /admin/groups
+    controller: App\Controller\AdminController::groups
+
+admin_quizzes:
+    path: /admin/quizzes
+    controller: App\Controller\AdminController::quizzes
+
+admin_quiz_show:
+    path: /admin/quizzes/{id}
+    controller: App\Controller\AdminController::quizShow
+
+admin_users:
+    path: /admin/users
+    controller: App\Controller\AdminController::users
+
+admin_lessons:
+    path: /admin/lessons
+    controller: App\Controller\AdminController::lessons
+
+admin_reports:
+    path: /admin/reports
+    controller: App\Controller\AdminController::reports
+
+admin_comments:
+    path: /admin/comments
+    controller: App\Controller\AdminController::comments
+
+# Teacher routes (outside /admin prefix)
+teacher_quiz_new:
+    path: /teacher/quiz/new/{lesson_id}
+    controller: App\Controller\AdminController::newQuiz
+
+teacher_question_new:
+    path: /teacher/quiz/{id}/question/new
+    controller: App\Controller\AdminController::newQuestion
+
+# Student quiz routes
+quiz_take:
+    path: /quiz/{id}/take
+    controller: App\Controller\QuizController::take
+
+quiz_results:
+    path: /quiz/{id}/results
+    controller: App\Controller\QuizController::results

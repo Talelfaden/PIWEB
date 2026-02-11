@@ -1,0 +1,160 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block body %}
+    <div class="mb-6">
+        <h1 class="font-bold text-3xl mb-2">Admin Dashboard</h1>
+        <p class="text-muted">Platform Overview & Management</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-8">
+        <div class="card p-4 hover-lift transition-transform shadow-brutal bg-white">
+            <div class="flex justify-between items-start mb-2">
+                <span class="text-2xl">👤</span>
+                <a href="{{ path('admin_users') }}" class="text-xs font-bold text-indigo-600 hover:underline">VIEW ALL</a>
+            </div>
+            <div class="text-sm text-muted mb-1">Total Users</div>
+            <div class="text-2xl font-bold">{{ stats.users }}</div>
+        </div>
+        <div class="card p-4 hover-lift transition-transform shadow-brutal bg-white">
+            <div class="flex justify-between items-start mb-2">
+                <span class="text-2xl">🎓</span>
+                <span class="text-xs font-bold text-indigo-600">STUDENTS</span>
+            </div>
+            <div class="text-sm text-muted mb-1">Students</div>
+            <div class="text-2xl font-bold text-indigo-600">{{ stats.students }}</div>
+        </div>
+        <div class="card p-4 hover-lift transition-transform shadow-brutal bg-white">
+            <div class="flex justify-between items-start mb-2">
+                <span class="text-2xl">👨‍🏫</span>
+                <span class="text-xs font-bold text-pink-600">TEACHERS</span>
+            </div>
+            <div class="text-sm text-muted mb-1">Teachers</div>
+            <div class="text-2xl font-bold text-pink-600">{{ stats.teachers }}</div>
+        </div>
+        <div class="card p-4 hover-lift transition-transform shadow-brutal bg-white">
+             <div class="flex justify-between items-start mb-2">
+                <span class="text-2xl">📚</span>
+                <a href="{{ path('admin_lessons') }}" class="text-xs font-bold text-orange-600 hover:underline">VIEW ALL</a>
+            </div>
+            <div class="text-sm text-muted mb-1">Lessons</div>
+            <div class="text-2xl font-bold text-orange-600">{{ stats.lessons }}</div>
+        </div>
+        <div class="card p-4 hover-lift transition-transform shadow-brutal bg-white">
+            <div class="flex justify-between items-start mb-2">
+                <span class="text-2xl">📝</span>
+                <a href="{{ path('admin_quizzes') }}" class="text-xs font-bold text-teal-600 hover:underline">VIEW ALL</a>
+            </div>
+            <div class="text-sm text-muted mb-1">Quizzes</div>
+            <div class="text-2xl font-bold text-teal-600">{{ stats.quizzes }}</div>
+        </div>
+        <div class="card p-4 hover-lift transition-transform shadow-brutal bg-white">
+            <div class="flex justify-between items-start mb-2">
+                <span class="text-2xl">⭐</span>
+                <span class="text-xs font-bold text-purple-600">AVERAGE</span>
+            </div>
+            <div class="text-sm text-muted mb-1">Avg Score</div>
+            <div class="text-2xl font-bold text-purple-600">{{ stats.avgScore }}%</div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Dashboard Left Col: Activity & Feedback -->
+        <div class="space-y-8">
+            <!-- Recent Activity -->
+            <div>
+                <h3 class="font-bold text-xl mb-4 flex items-center gap-2">
+                    <span>🔔</span> Recent Activity
+                </h3>
+                <div class="card p-6 bg-white shadow-brutal border-2 border-black">
+                    <div class="space-y-4">
+                        {% for user in recent.users %}
+                            <div class="flex items-center justify-between border-b pb-2 last:border-0 last:pb-0">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-sm font-bold border border-black">
+                                        {{ user.name|slice(0, 1) }}
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-sm leading-none">{{ user.name }}</span>
+                                        <span class="text-xs text-muted">User joined</span>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-bold px-2 py-0.5 border border-black rounded bg-gray-100 uppercase">{{ user.role|replace({'ROLE_': ''}) }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latest Feedback -->
+            <div>
+                <h2 class="font-bold text-xl mb-4 flex items-center gap-2">
+                    <span>💬</span> Latest Feedback
+                </h2>
+                <div class="card p-6 bg-white shadow-brutal border-2 border-black">
+                    <div class="space-y-4">
+                        {% for comment in recent.comments %}
+                            <div class="border-l-4 border-black pl-4 py-1">
+                                <p class="text-sm italic mb-1">"{{ comment.content|slice(0, 80) }}..."</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-bold">{{ comment.teacher.user.name }}</span>
+                                    <span class="text-[10px] text-muted">{{ comment.createdAt|date('M d') }}</span>
+                                </div>
+                            </div>
+                        {% else %}
+                            <p class="text-sm text-muted">No recent feedback.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Right Col: Quick Actions & Status -->
+        <div class="space-y-8">
+             <!-- Quick Actions -->
+            <div>
+                <h2 class="font-bold text-xl mb-4 flex items-center gap-2">
+                    <span>⚡</span> Quick Actions
+                </h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="{{ path('admin_user_new') }}" class="card p-6 flex flex-col items-center justify-center gap-3 hover-lift border-2 border-black shadow-brutal bg-yellow-400">
+                        <span class="text-3xl text-black">👤+</span>
+                        <span class="font-bold text-black uppercase tracking-tight text-sm">New User</span>
+                    </a>
+                    <a href="{{ path('admin_group_new') }}" class="card p-6 flex flex-col items-center justify-center gap-3 hover-lift border-2 border-black shadow-brutal bg-blue-400">
+                        <span class="text-3xl text-black">👥+</span>
+                        <span class="font-bold text-black uppercase tracking-tight text-sm">New Group</span>
+                    </a>
+                    <a href="{{ path('lesson_new') }}" class="card p-6 flex flex-col items-center justify-center gap-3 hover-lift border-2 border-black shadow-brutal bg-green-400">
+                        <span class="text-3xl text-black">📚+</span>
+                        <span class="font-bold text-black uppercase tracking-tight text-sm">New Lesson</span>
+                    </a>
+                    <a href="{{ path('admin_reports') }}" class="card p-6 flex flex-col items-center justify-center gap-3 hover-lift border-2 border-black shadow-brutal bg-purple-400">
+                        <span class="text-3xl text-black">📈</span>
+                        <span class="font-bold text-black uppercase tracking-tight text-sm">Analytics</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div>
+                <h3 class="font-bold text-lg mb-4">System Health</h3>
+                <div class="card p-6 bg-white shadow-brutal border-2 border-black space-y-4">
+                    <div class="flex items-center justify-between p-3 bg-green-100 border border-green-600 rounded">
+                        <div class="flex items-center gap-3">
+                            <span class="w-3 h-3 rounded-full bg-green-600 animate-pulse"></span>
+                            <span class="font-bold text-green-800 text-xs uppercase">Server Status: Online</span>
+                        </div>
+                        <span class="text-[10px] font-mono text-green-700">100% Up</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 border border-gray-300 rounded">
+                        <span class="text-xs font-bold text-gray-700 uppercase">Database: Connected</span>
+                        <span class="text-[10px] font-mono text-gray-500">Doctrine ORM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

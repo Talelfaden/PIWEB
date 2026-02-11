@@ -1,0 +1,165 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ lesson.title }} - Lesson{% endblock %}
+
+{% block body %}
+<div class="layout-full px-6 py-8">
+    <div class="mb-8">
+        <div class="flex justify-between items-start">
+            <div>
+                <h1 class="text-4xl font-black font-display tracking-tight mb-4">{{ lesson.title }}</h1>
+                <div class="flex items-center gap-4 text-sm">
+                    <span class="px-3 py-1 bg-indigo-100 border-2 border-indigo-300 text-indigo-700 font-bold">
+                        {{ lesson.subject }}
+                    </span>
+                    <span class="px-3 py-1 bg-gray-100 border-2 border-gray-300 text-gray-700 font-bold">
+                        Difficulty: {{ lesson.difficulty }}/5
+                    </span>
+                </div>
+            </div>
+            
+            {% if is_granted('ROLE_TEACHER') %}
+                <div class="flex gap-2">
+                    <a href="{{ path('admin_quiz_new', {'lesson_id': lesson.id}) }}" class="btn border-4 border-black bg-green-500 text-white hover:bg-green-600 transform transition-transform hover:-translate-y-1 active:translate-y-0 shadow-brutal py-2 px-4">
+                        <span>📝</span> Add Quiz
+                    </a>
+                    <a href="{{ path('lesson_edit', {'id': lesson.id}) }}" class="btn border-4 border-black bg-yellow-400 text-black hover:bg-yellow-500 transform transition-transform hover:-translate-y-1 active:translate-y-0 shadow-brutal py-2 px-4">
+                        <span>✏️</span> Edit Lesson
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2">
+            <!-- Lesson Content -->
+            <div class="card p-8 bg-white border-4 border-black shadow-brutal mb-8">
+                <h2 class="text-2xl font-black mb-6">Lesson <span class="text-indigo-600">Content</span></h2>
+                
+                {% if lesson.filePath %}
+                    <div class="p-4 bg-gray-50 border-2 border-gray-300 rounded-lg">
+                        <p class="text-sm text-gray-600 mb-2">📁 Lesson File:</p>
+                        <a href="{{ asset(lesson.filePath) }}" class="text-indigo-600 underline font-bold" target="_blank">
+                            View/Download Lesson Material
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="p-8 bg-gray-50 border-2 border-dashed border-gray-300 text-center">
+                        <p class="text-gray-500">No lesson file uploaded yet</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Quizzes Section -->
+            <div class="card p-8 bg-white border-4 border-black shadow-brutal">
+                <h2 class="text-2xl font-black mb-6">Available <span class="text-indigo-600">Quizzes</span></h2>
+                
+                {% if quizzes|length == 0 %}
+                    <div class="p-8 bg-gray-50 border-2 border-dashed border-gray-300 text-center">
+                        <div class="text-4xl mb-4">📝</div>
+                        <h3 class="text-lg font-bold mb-2">No quizzes yet</h3>
+                        <p class="text-gray-500 mb-4">
+                            {% if is_granted('ROLE_TEACHER') %}
+                                Create a quiz to test understanding of this lesson.
+                            {% else %}
+                                No quizzes available for this lesson yet.
+                            {% endif %}
+                        </p>
+                        {% if is_granted('ROLE_TEACHER') %}
+                            <a href="{{ path('admin_quiz_new', {'lesson_id': lesson.id}) }}" class="btn border-4 border-black bg-indigo-600 text-white hover:bg-black hover:text-white transform transition-transform hover:-translate-y-1 active:translate-y-0 shadow-brutal py-3 px-6">
+                                <span>➕</span> Create First Quiz
+                            </a>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="space-y-4">
+                        {% for quiz in quizzes %}
+                            <div class="p-6 border-2 border-gray-200 rounded-lg hover:border-indigo-600 transition-colors">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-lg font-bold mb-2">Quiz {{ loop.index }}</h3>
+                                        <div class="flex items-center gap-3 text-sm text-gray-600">
+                                            <span class="px-2 py-1 bg-indigo-100 border border-indigo-300 text-indigo-700 font-bold">
+                                                Level {{ quiz.difficulty }}
+                                            </span>
+                                            <span>{{ quiz.questions|length }} questions</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-2">
+                                        {% if is_granted('ROLE_STUDENT') %}
+                                            <a href="{{ path('quiz_take', {'id': quiz.id}) }}" class="btn border-2 border-black bg-green-500 text-white hover:bg-green-600 px-4 py-2">
+                                                🎯 Take
+                                            </a>
+                                        {% else %}
+                                            <a href="{{ path('admin_quiz_show', {'id': quiz.id}) }}" class="btn border-2 border-black bg-indigo-600 text-white hover:bg-black hover:text-white px-4 py-2">
+                                                👀 View
+                                            </a>
+                                        {% endif %}
+                                        
+                                        {% if is_granted('ROLE_TEACHER') %}
+                                            <a href="{{ path('admin_question_new', {'id': quiz.id}) }}" class="btn border-2 border-black bg-yellow-400 text-black hover:bg-yellow-500 px-3 py-2">
+                                                ➕
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-8">
+            <!-- Study Materials -->
+            <div class="card p-6 bg-white border-4 border-black shadow-brutal">
+                <h3 class="text-xl font-black mb-4">Study <span class="text-orange-600">Materials</span></h3>
+                <div class="space-y-3">
+                    <div class="p-3 bg-gray-50 border-2 border-gray-200 rounded">
+                        <span class="text-sm font-bold">📚 Main Lesson</span>
+                        <p class="text-xs text-gray-600 mt-1">Core content and concepts</p>
+                    </div>
+                    <div class="p-3 bg-gray-50 border-2 border-gray-200 rounded">
+                        <span class="text-sm font-bold">📝 Practice Quizzes</span>
+                        <p class="text-xs text-gray-600 mt-1">{{ quizzes|length }} available</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress (for students) -->
+            {% if is_granted('ROLE_STUDENT') %}
+                <div class="card p-6 bg-white border-4 border-black shadow-brutal">
+                    <h3 class="text-xl font-black mb-4">Your <span class="text-green-600">Progress</span></h3>
+                    <div class="space-y-3">
+                        {% set completedQuizzes = 0 %}
+                        {% for quiz in quizzes %}
+                            {% set studentAnswers = app.user.studentProfile ? app.user.studentProfile.studentAnswers|filter(answer => answer.question.quiz.id == quiz.id) : [] %}
+                            {% if studentAnswers|length > 0 %}
+                                {% set completedQuizzes = completedQuizzes + 1 %}
+                            {% endif %}
+                        {% endfor %}
+                        
+                        <div class="flex justify-between text-sm font-bold mb-1">
+                            <span>Quizzes Completed</span>
+                            <span>{{ completedQuizzes }}/{{ quizzes|length }}</span>
+                        </div>
+                        <div class="h-4 border-2 border-black bg-gray-100">
+                            <div class="h-full bg-green-500" style="width: {{ quizzes|length > 0 ? (completedQuizzes / quizzes|length) * 100 : 0 }}%"></div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="mt-8">
+        <a href="{{ path('lesson_index') }}" class="btn border-4 border-black bg-gray-200 text-black hover:bg-gray-300 transform transition-transform hover:-translate-y-1 active:translate-y-0 shadow-brutal py-3 px-6">
+            ← Back to Lessons
+        </a>
+    </div>
+</div>
+{% endblock %}
+

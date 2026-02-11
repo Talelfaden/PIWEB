@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Question{% endblock %}
+
+{% block body %}
+<div class="layout-full px-6 py-8">
+    <div class="mb-8">
+        <nav class="flex items-center space-x-2 text-sm text-muted mb-4">
+            <a href="{{ path('lesson_show', {'id': question.quiz.lesson.id}) }}" class="hover:text-indigo-600">{{ question.quiz.lesson.title }}</a>
+            <span>→</span>
+            <a href="{{ path('quiz_show', {'id': question.quiz.id}) }}" class="hover:text-indigo-600">Quiz</a>
+            <span>→</span>
+            <span>Edit Question</span>
+        </nav>
+        
+        <h1 class="text-4xl font-black font-display tracking-tight mb-4">Edit <span class="text-indigo-600">Question</span></h1>
+        <p class="text-xl text-muted max-w-2xl">Modify the question for: {{ question.quiz.lesson.title }}</p>
+    </div>
+
+    <div class="max-w-2xl">
+        <div class="card p-8 bg-white border-4 border-black shadow-brutal">
+            {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
+                
+                <div>
+                    {{ form_label(form.text, null, {'label_attr': {'class': 'block text-sm font-bold text-gray-700 uppercase tracking-tight mb-2'}}) }}
+                    {{ form_widget(form.text, {'attr': {'class': 'mt-1 block w-full px-4 py-3 border-2 border-black rounded-none focus:outline-none focus:ring-0 focus:border-indigo-600'}}) }}
+                    {{ form_errors(form.text) }}
+                </div>
+
+                <div>
+                    {{ form_label(form.options, null, {'label_attr': {'class': 'block text-sm font-bold text-gray-700 uppercase tracking-tight mb-2'}}) }}
+                    {{ form_widget(form.options, {'attr': {'class': 'mt-1 block w-full px-4 py-3 border-2 border-black rounded-none focus:outline-none focus:ring-0 focus:border-indigo-600'}}) }}
+                    {{ form_errors(form.options) }}
+                    <p class="text-xs text-gray-500 mt-1">Enter each option on a new line (A, B, C, D)</p>
+                </div>
+
+                <div>
+                    {{ form_label(form.correctAnswer, null, {'label_attr': {'class': 'block text-sm font-bold text-gray-700 uppercase tracking-tight mb-2'}}) }}
+                    {{ form_widget(form.correctAnswer, {'attr': {'class': 'mt-1 block w-full px-4 py-3 border-2 border-black rounded-none focus:outline-none focus:ring-0 focus:border-indigo-600'}}) }}
+                    {{ form_errors(form.correctAnswer) }}
+                </div>
+
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 btn border-4 border-black bg-indigo-600 text-white hover:bg-black hover:text-white transform transition-transform hover:-translate-y-1 active:translate-y-0 shadow-brutal py-4">
+                        <span>💾</span> Update Question
+                    </button>
+                    <a href="{{ path('quiz_show', {'id': question.quiz.id}) }}" class="btn border-4 border-black bg-gray-200 text-black hover:bg-gray-300 transform transition-transform hover:-translate-y-1 active:translate-y-0 shadow-brutal py-4 px-6">
+                        Cancel
+                    </a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

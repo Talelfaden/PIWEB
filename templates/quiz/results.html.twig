@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Quiz Results - {{ quiz.lesson.title }}{% endblock %}
+
+{% block body %}
+<div class="layout-full px-6 py-8">
+    <div class="mb-8">
+        <h1 class="text-4xl font-black font-display tracking-tight mb-4">Quiz <span class="text-indigo-600">Results</span></h1>
+        <p class="text-xl text-muted max-w-2xl">{{ quiz.lesson.title }}</p>
+    </div>
+
+    <div class="max-w-4xl">
+        <!-- Score Summary -->
+        <div class="card p-8 bg-white border-4 border-black shadow-brutal mb-8">
+            <div class="text-center">
+                <div class="text-6xl font-black mb-4">
+                    {% if percentage >= 80 %}
+                        <span class="text-green-600">{{ percentage }}%</span>
+                    {% elseif percentage >= 60 %}
+                        <span class="text-yellow-600">{{ percentage }}%</span>
+                    {% else %}
+                        <span class="text-red-600">{{ percentage }}%</span>
+                    {% endif %}
+                </div>
+                
+                <div class="text-2xl font-bold mb-2">
+                    You scored <span class="text-indigo-600">{{ score }}</span> out of <span class="text-gray-600">{{ totalQuestions }}</span>
+                </div>
+                
+                <div class="text-lg text-muted mb-4">
+                    {% if percentage >= 80 %}
+                        🎉 Excellent work!
+                    {% elseif percentage >= 60 %}
+                        👍 Good job!
+                    {% else %}
+                        📚 Keep practicing!
+                    {% endif %}
+                </div>
+                
+                <div class="flex justify-center gap-4">
+                    <a href="{{ path('admin_quiz_show', {'id': quiz.id}) }}" class="btn border-4 border-black bg-gray-200 text-black hover:bg-gray-300 transform transition-transform hover:-translate-y-1 active:translate-y-0 shadow-brutal py-2 px-6">
+                        Back to Quiz
+                    </a>
+                    <a href="{{ path('lesson_show', {'id': quiz.lesson.id}) }}" class="btn border-4 border-black bg-indigo-600 text-white hover:bg-black hover:text-white transform transition-transform hover:-translate-y-1 active:translate-y-0 shadow-brutal py-2 px-6">
+                        Back to Lesson
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Results -->
+        <div class="space-y-6">
+            <h2 class="text-2xl font-black font-display">Question <span class="text-indigo-600">Review</span></h2>
+            
+            {% for answer in answers %}
+                <div class="card p-6 bg-white border-4 {% if answer.isCorrect %}border-green-500{% else %}border-red-500{% endif %} shadow-brutal">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-bold">Question {{ loop.index }}</h3>
+                        <span class="px-3 py-1 {% if answer.isCorrect %}bg-green-500 text-white{% else %}bg-red-500 text-white{% endif %} font-bold text-sm">
+                            {% if answer.isCorrect %}✅ CORRECT{% else %}❌ INCORRECT{% endif %}
+                        </span>
+                    </div>
+                    
+                    <p class="text-gray-800 mb-4">{{ answer.question.text }}</p>
+                    
+                    <div class="space-y-2 mb-4">
+                        {% set options = answer.question.options|split('\n') %}
+                        {% for option in options %}
+                            <div class="flex items-center gap-2 p-2 border-2 rounded">
+                                <span class="font-bold text-sm">{{ cycle(['A', 'B', 'C', 'D'], loop.index0) }}.</span>
+                                <span>{{ option }}</span>
+                                
+                                {% if cycle(['A', 'B', 'C', 'D'], loop.index0) == answer.question.correctAnswer %}
+                                    <span class="ml-auto text-xs bg-green-500 text-white px-2 py-1 font-bold">CORRECT</span>
+                                {% endif %}
+                                
+                                {% if cycle(['A', 'B', 'C', 'D'], loop.index0) == answer.answer and not answer.isCorrect %}
+                                    <span class="ml-auto text-xs bg-red-500 text-white px-2 py-1 font-bold">YOUR ANSWER</span>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    
+                    {% if not answer.isCorrect %}
+                        <div class="p-3 bg-red-50 border-2 border-red-200 rounded">
+                            <p class="text-sm text-red-800">
+                                <strong>Your answer:</strong> {{ answer.answer }} | 
+                                <strong>Correct answer:</strong> {{ answer.question.correctAnswer }}
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

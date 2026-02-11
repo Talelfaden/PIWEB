@@ -1,0 +1,29 @@
+{{ form_start(form) }}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);">
+        <div>
+            {{ form_label(form.name) }}
+            {{ form_widget(form.name) }}
+            {{ form_errors(form.name) }}
+        </div>
+        <div>
+            {{ form_label(form.email) }}
+            {{ form_widget(form.email) }}
+            {{ form_errors(form.email) }}
+        </div>
+        <div>
+            {{ form_label(form.password) }}
+            {{ form_widget(form.password) }}
+            {{ form_errors(form.password) }}
+        </div>
+        <div>
+            {{ form_label(form.role) }}
+            {{ form_widget(form.role) }}
+            {{ form_errors(form.role) }}
+        </div>
+    </div>
+
+    <button class="btn" style="margin-top:var(--space-4);">
+        {{ button_label|default('Save') }}
+    </button>
+{{ form_end(form) }}
+
