@@ -1,0 +1,59 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Create User{% endblock %}
+
+{% block body %}
+    <div class="max-w-2xl mx-auto">
+        <div class="mb-6 flex justify-between items-center">
+            <div>
+                <a href="{{ path('admin_users') }}" class="text-sm text-muted hover:text-primary mb-2 inline-block">← Back to Users</a>
+                <h1 class="font-bold text-2xl">Create New User</h1>
+            </div>
+            <a href="{{ path('admin_dashboard') }}" class="btn-ghost text-xs border-2 border-black shadow-brutal px-3 py-1 flex items-center gap-2">
+                🏠 Back to Dashboard
+            </a>
+        </div>
+
+        <div class="card p-6 bg-white">
+            {{ form_start(form) }}
+                
+                {% if not form.vars.valid %}
+                    <div class="mb-4 p-4 bg-red-100 border-2 border-red-400 text-red-700 font-bold rounded">
+                        {{ form_errors(form) }}
+                    </div>
+                {% endif %}
+                <div class="mb-4">
+                    {{ form_label(form.name, null, {'label_attr': {'class': 'block font-bold mb-1 text-sm'}}) }}
+                    {{ form_widget(form.name, {'attr': {'class': 'w-full p-2 border-2 border-gray-200 rounded focus:border-black outline-none transition-colors'}}) }}
+                    {{ form_errors(form.name) }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form_label(form.email, null, {'label_attr': {'class': 'block font-bold mb-1 text-sm'}}) }}
+                    {{ form_widget(form.email, {'attr': {'class': 'w-full p-2 border-2 border-gray-200 rounded focus:border-black outline-none transition-colors'}}) }}
+                    {{ form_errors(form.email) }}
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        {{ form_label(form.plainPassword, null, {'label_attr': {'class': 'block font-bold mb-1 text-sm'}}) }}
+                        {{ form_widget(form.plainPassword, {'attr': {'class': 'w-full p-2 border-2 border-gray-200 rounded focus:border-black outline-none transition-colors'}}) }}
+                        {{ form_errors(form.plainPassword) }}
+                        <div class="text-xs text-muted mt-1">{{ form_help(form.plainPassword) }}</div>
+                    </div>
+                    <div>
+                        {{ form_label(form.role, null, {'label_attr': {'class': 'block font-bold mb-1 text-sm'}}) }}
+                        {{ form_widget(form.role, {'attr': {'class': 'w-full p-2 border-2 border-gray-200 rounded focus:border-black outline-none transition-colors'}}) }}
+                        {{ form_errors(form.role) }}
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t">
+                    <a href="{{ path('admin_users') }}" class="btn-ghost px-4 py-2 rounded">Cancel</a>
+                    <button class="btn-primary">Create User</button>
+                </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

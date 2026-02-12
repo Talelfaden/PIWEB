@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block layout %}
+<div class="flex min-h-[calc(100vh-64px)]">
+    <!-- Admin Sidebar -->
+    <aside class="w-64 bg-white border-r-2 border-gray-200 hidden md:block">
+        <div class="p-6">
+            <h2 class="font-bold text-xs uppercase tracking-wider text-muted mb-4">Back Office</h2>
+            <nav class="flex flex-col gap-1">
+                <a href="{{ path('admin_dashboard') }}" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 {{ app.request.attributes.get('_route') == 'admin_dashboard' ? 'bg-gray-100 font-bold' : '' }}">
+                    <span>📊</span> Dashboard
+                </a>
+                <a href="{{ path('admin_users') }}" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 {{ app.request.attributes.get('_route') starts with 'admin_user' ? 'bg-gray-100 font-bold' : '' }}">
+                    <span>👥</span> Users
+                </a>
+                <a href="{{ path('admin_groups') }}" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 {{ app.request.attributes.get('_route') starts with 'admin_group' ? 'bg-gray-100 font-bold' : '' }}">
+                    <span>🏫</span> Groups
+                </a>
+                <a href="{{ path('admin_lessons') }}" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 {{ app.request.attributes.get('_route') starts with 'admin_lesson' ? 'bg-gray-100 font-bold' : '' }}">
+                    <span>📚</span> Lessons
+                </a>
+                <a href="{{ path('admin_quizzes') }}" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 {{ app.request.attributes.get('_route') starts with 'admin_quizz' ? 'bg-gray-100 font-bold' : '' }}">
+                    <span>📝</span> Quizzes
+                </a>
+                <a href="{{ path('admin_reports') }}" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 {{ app.request.attributes.get('_route') starts with 'admin_report' ? 'bg-gray-100 font-bold' : '' }}">
+                    <span>📈</span> Reports
+                </a>
+                <a href="{{ path('admin_comments') }}" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 {{ app.request.attributes.get('_route') starts with 'admin_comment' ? 'bg-gray-100 font-bold' : '' }}">
+                    <span>💬</span> Feedback
+                </a>
+            </nav>
+
+            <h2 class="font-bold text-xs uppercase tracking-wider text-muted mb-4 mt-8">System</h2>
+            <nav class="flex flex-col gap-1">
+                <a href="#" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100">
+                    <span>⚙️</span> Settings
+                </a>
+                <a href="/" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-red-600">
+                    <span>🚪</span> Exit Admin
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Admin Content -->
+    <main class="flex-1 p-6 bg-gray-50">
+        {# Flash Messages #}
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="mb-4 p-4 border-2 border-black shadow-brutal {% if label == 'success' %}bg-green-400{% else %}bg-red-400{% endif %} font-bold">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        {% block body %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

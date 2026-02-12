@@ -1,0 +1,47 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Quiz Details{% endblock %}
+
+{% block body %}
+    <div class="mb-6 flex justify-between items-center">
+        <div>
+            <a href="{{ path('admin_quizzes') }}" class="text-sm text-muted hover:text-primary mb-2 inline-block">← Back to Quizzes</a>
+            <h1 class="font-bold text-2xl">Quiz Details</h1>
+        </div>
+        <div class="flex gap-2">
+            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm font-bold">ID: #{{ quiz.id }}</span>
+            <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-bold">Lesson: {{ quiz.lesson.title }}</span>
+        </div>
+    </div>
+
+    <!-- Questions List -->
+    <div class="space-y-6">
+        {% for question in quiz.questions %}
+            <div class="card p-6 bg-white">
+                <div class="flex items-start gap-4">
+                    <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center font-bold flex-shrink-0">
+                        {{ loop.index }}
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg mb-4">{{ question.text }}</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded border">
+                                <span class="text-xs uppercase font-bold text-muted block mb-2">Options</span>
+                                <div class="font-mono text-sm whitespace-pre-wrap">{{ question.options }}</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded border border-green-200">
+                                <span class="text-xs uppercase font-bold text-green-700 block mb-2">Correct Answer</span>
+                                <div class="font-bold text-green-800">{{ question.correctAnswer }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="p-12 text-center border-2 border-dashed border-gray-300 rounded-lg">
+                <p class="text-muted">No questions found in this quiz.</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

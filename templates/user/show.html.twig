@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User #{{ user.id }}{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <h1 class="card-title">User details</h1>
+
+        <dl>
+            <dt>ID</dt>
+            <dd>{{ user.id }}</dd>
+            <dt>Name</dt>
+            <dd>{{ user.name }}</dd>
+            <dt>Email</dt>
+            <dd>{{ user.email }}</dd>
+            <dt>Role</dt>
+            <dd><span class="badge">{{ user.role }}</span></dd>
+        </dl>
+
+        <div style="display:flex;justify-content:space-between;margin-top:var(--space-3);">
+            <a href="{{ path('user_index') }}" class="btn btn-ghost">Back to list</a>
+            <a href="{{ path('user_edit', {id: user.id}) }}" class="btn btn-ghost">Edit</a>
+        </div>
+    </div>
+{% endblock %}
+

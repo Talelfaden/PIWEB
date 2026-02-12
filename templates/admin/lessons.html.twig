@@ -1,0 +1,64 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Manage Lessons{% endblock %}
+
+{% block body %}
+    <div class="mb-6 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <a href="{{ path('admin_dashboard') }}" class="btn-ghost text-sm font-bold uppercase" style="border:none;">
+                ← Back
+            </a>
+            <div>
+                <h1 class="font-bold text-2xl mb-1">Lesson Management</h1>
+            </div>
+        </div>
+        <a href="{{ path('lesson_new') }}" class="btn-primary">
+            <span>📚</span> New Lesson
+        </a>
+    </div>
+
+    <div class="bg-white border-2 border-black rounded-lg overflow-hidden shadow-brutal">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50 border-b-2 border-black">
+                    <tr>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">ID</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Title</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Subject</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider">Difficulty</th>
+                        <th class="p-4 font-bold text-sm uppercase tracking-wider text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for lesson in lessons %}
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="p-4 text-sm font-mono text-muted">#{{ lesson.id }}</td>
+                            <td class="p-4 font-bold">{{ lesson.title }}</td>
+                            <td class="p-4">
+                                <span class="px-2 py-1 text-xs font-bold rounded bg-indigo-100 text-indigo-700">
+                                    {{ lesson.subject }}
+                                </span>
+                            </td>
+                            <td class="p-4">
+                                <div class="flex text-yellow-400">
+                                    {% for i in 1..lesson.difficulty %}★{% endfor %}
+                                    {% if lesson.difficulty < 5 %}
+                                        {% for i in lesson.difficulty+1..5 %}<span class="text-gray-200">★</span>{% endfor %}
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td class="p-4 text-right space-x-2">
+                                <a href="{{ path('lesson_show', {'id': lesson.id}) }}" class="text-indigo-600 hover:text-indigo-800 font-bold text-sm">View</a>
+                                <a href="{{ path('lesson_edit', {'id': lesson.id}) }}" class="text-gray-600 hover:text-black font-bold text-sm">Edit</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="p-8 text-center text-muted">No lessons found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

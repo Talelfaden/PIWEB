@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Teacher Dashboard - StudyCompanion+{% endblock %}
+
+{% block body %}
+<div class="layout-full px-6 py-8">
+    <div class="mb-12">
+        <h1 class="text-5xl font-black font-display tracking-tight mb-4">Teacher <span class="text-pink-600">Dashboard</span></h1>
+        <p class="text-xl text-muted max-w-2xl">Manage your students, track their progress, and create engaging lessons for your groups.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+        <div class="card bg-yellow-400 p-8 border-4 border-black shadow-brutal hover-lift cursor-pointer">
+            <span class="text-5xl mb-4 block">👥</span>
+            <h2 class="text-2xl font-bold mb-2">My Groups</h2>
+            <p class="font-medium text-black/70">Check in on your assigned student cohorts.</p>
+            <div class="mt-6 flex justify-end">
+                <span class="text-3xl">→</span>
+            </div>
+        </div>
+
+        <div class="card bg-indigo-400 p-8 border-4 border-black shadow-brutal hover-lift cursor-pointer">
+            <span class="text-5xl mb-4 block">📚</span>
+            <h2 class="text-2xl font-bold mb-2">Manage Lessons</h2>
+            <p class="font-medium text-black/70">Create, edit, and curate content for your students.</p>
+            <div class="mt-6 flex justify-end">
+                <span class="text-3xl">→</span>
+            </div>
+        </div>
+
+        <div class="card bg-green-400 p-8 border-4 border-black shadow-brutal hover-lift cursor-pointer">
+            <span class="text-5xl mb-4 block">📈</span>
+            <h2 class="text-2xl font-bold mb-2">Student Insights</h2>
+            <p class="font-medium text-black/70">Deep dive into performance metrics and feedback.</p>
+            <div class="mt-6 flex justify-end">
+                <span class="text-3xl">→</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-12 bg-white card p-8 border-4 border-black shadow-brutal">
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+             <span class="bg-black text-white px-2 py-1">!</span> Latest Feedback
+        </h2>
+        <div class="text-muted text-center py-12 border-2 border-dashed border-gray-300">
+            No recent comments to show.
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Lesson #{{ lesson.id }}{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <h1 class="card-title">Lesson details</h1>
+
+        <dl>
+            <dt>ID</dt>
+            <dd>{{ lesson.id }}</dd>
+            <dt>Title</dt>
+            <dd>{{ lesson.title }}</dd>
+            <dt>Subject</dt>
+            <dd>{{ lesson.subject }}</dd>
+            <dt>Difficulty</dt>
+            <dd><span class="badge">{{ lesson.difficulty }}</span></dd>
+            <dt>File path</dt>
+            <dd>{{ lesson.filePath ?? '-' }}</dd>
+        </dl>
+
+        <div style="display:flex;justify-content:space-between;margin-top:var(--space-3);">
+            <a href="{{ path('lesson_index') }}" class="btn btn-ghost">Back to list</a>
+            <a href="{{ path('lesson_edit', {id: lesson.id}) }}" class="btn btn-ghost">Edit</a>
+        </div>
+    </div>
+{% endblock %}
+

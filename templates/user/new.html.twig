@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New user{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <h1 class="card-title">Create user</h1>
+
+        {{ include('user/_form.html.twig', {
+            button_label: 'Create'
+        }) }}
+
+        <p style="margin-top:var(--space-3);">
+            <a href="{{ path('user_index') }}" class="btn btn-ghost">Back to list</a>
+        </p>
+    </div>
+{% endblock %}
+
